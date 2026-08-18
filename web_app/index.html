@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice ID · Test Console</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">Employee voice identification</p>
+        <h1>Voice ID Test Console</h1>
+        <p class="subtitle">Register, identify, update, and delete voice profiles from one screen.</p>
+      </header>
+
+      <section class="api-bar" aria-label="API settings">
+        <label for="api-url">FastAPI URL</label>
+        <input id="api-url" type="url" value="http://127.0.0.1:8000" spellcheck="false" />
+        <button id="health-button" class="secondary" type="button">Check API</button>
+      </section>
+      <p id="health-status" class="muted" aria-live="polite">Set the URL, start FastAPI, then check the connection.</p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Register voice</h2>
+          <p>New employee-এর জন্য অবশ্যই 3–10টি sample দিন বা record করুন।</p>
+          <form id="register-form">
+            <label>Employee ID<input name="employee_id" placeholder="EMP001" required /></label>
+            <label>Employee name (optional)<input name="employee_name" placeholder="Rahim Uddin" /></label>
+            <label>Voice files (3–10)<input name="voice" type="file" accept="audio/ogg,.ogg,audio/*,.wav,.mp3,.m4a,.flac" multiple /></label>
+            <div class="recorder-slot"></div>
+            <button type="submit">Register sample</button>
+          </form>
+        </section>
+
+        <section class="card accent">
+          <h2>Identify voice</h2>
+          <p>একটি voice বা ২+টি conversation file দিন। একাধিক file দিলে প্রতিটি conversation-এর speakers এবং common employees স্বয়ংক্রিয়ভাবে শনাক্ত হবে।</p>
+          <form id="identify-form">
+            <label>Voice file(s)<input name="voice" type="file" accept="audio/ogg,.ogg,audio/*,.wav,.mp3,.m4a,.flac" multiple /></label>
+            <div class="recorder-slot"></div>
+            <label class="mode-toggle"><input name="multi_speaker" type="checkbox" /> একটিমাত্র file-এও একাধিক speaker আছে</label>
+            <button type="submit">Identify voice</button>
+          </form>
+          <div id="identity-result" class="identity-result" hidden></div>
+        </section>
+
+        <section class="card">
+          <h2>Replace profile</h2>
+          <p>Replaces the existing embedding and resets its sample count to 1.</p>
+          <form id="update-form">
+            <label>Employee ID<input name="employee_id" placeholder="EMP001" required /></label>
+            <label>Employee name (optional)<input name="employee_name" placeholder="New name" /></label>
+            <label>New voice file<input name="voice" type="file" accept="audio/ogg,.ogg,audio/*,.wav,.mp3,.m4a,.flac" /></label>
+            <div class="recorder-slot"></div>
+            <button type="submit">Replace voice</button>
+          </form>
+        </section>
+
+        <section class="card danger-card">
+          <h2>Delete profile</h2>
+          <p>This permanently removes the saved embedding.</p>
+          <form id="delete-form">
+            <label>Employee ID<input name="employee_id" placeholder="EMP001" required /></label>
+            <button class="danger" type="submit">Delete profile</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="result-panel" aria-live="polite">
+        <div><h2>API response</h2><span id="request-label">Waiting for request</span></div>
+        <pre id="result">{}</pre>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
